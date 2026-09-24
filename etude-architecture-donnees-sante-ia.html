@@ -1,0 +1,679 @@
+<title>Données de santé &amp; agents IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#14231F; --muted:#56655F; --rule:#D3DDD9;
+  --accent:#0E6B5B; --accent-soft:#E1EFEB; --warn:#A8620F; --warn-soft:#F7EBDB; --bad:#A33A2E; --bad-soft:#F6E3E0;
+  --zone:#EEF3F1;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1614; --surface:#15201D; --ink:#E2EBE7; --muted:#9AABA4; --rule:#2A3935;
+    --accent:#4CC2A7; --accent-soft:#16332C; --warn:#E3A55A; --warn-soft:#3A2B18; --bad:#EE8577; --bad-soft:#3A1F1B;
+    --zone:#122420;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1614; --surface:#15201D; --ink:#E2EBE7; --muted:#9AABA4; --rule:#2A3935;
+  --accent:#4CC2A7; --accent-soft:#16332C; --warn:#E3A55A; --warn-soft:#3A2B18; --bad:#EE8577; --bad-soft:#3A1F1B;
+  --zone:#122420;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;padding-top:40px;font-size:13px}
+nav.toc p{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:t}
+nav.toc a{color:var(--muted);text-decoration:none;display:flex;gap:8px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+nav.toc a span{font-family:var(--f-mono);color:var(--accent);min-width:1.6em}
+main{min-width:0;padding-top:40px}
+header.hero{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:85%;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:750;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:14px;font-weight:500;color:var(--accent)}
+h3{font-size:19px;font-weight:650;margin:28px 0 8px}
+p,li{max-width:68ch}
+.lede{font-size:18px;color:var(--muted);margin:14px 0 0}
+.meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:16px}
+a{color:var(--accent)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.answers{display:grid;gap:14px;margin:24px 0 8px}
+.answer{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.answer .q{font-family:var(--f-display);font-weight:650;font-size:17px;margin:0 0 6px}
+.answer .a{margin:0}
+.answer .verdict{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:3px;margin-bottom:8px}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--zone)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+figure{margin:24px 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px}
+figure .svgwrap{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink);font-family:var(--f-body)}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:none}
+figcaption b{color:var(--ink)}
+.callout{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.callout p{margin:0}
+.tag{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:3px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.ok{color:var(--accent)} .no{color:var(--bad)} .mid{color:var(--warn)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:12px;max-width:none}
+ol.steps li::before{content:"Étape " counter(s);font-family:var(--f-mono);font-size:11px;color:var(--accent);padding-top:4px}
+.sources{font-size:13px;line-height:1.5}
+.sources li{max-width:none;margin-bottom:4px;word-break:break-word}
+.sources h3{font-size:15px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0} nav.toc{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+<style>
+.d-box{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.d-zone{fill:var(--zone);stroke:var(--rule);stroke-width:1}
+.d-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.d-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.3}
+.d-bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.3;stroke-dasharray:5 4}
+.d-ext{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.d-perim{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:8 5}
+.d-line{stroke:var(--ink);stroke-width:1.3;fill:none}
+.d-line-acc{stroke:var(--accent);stroke-width:2;fill:none}
+.d-line-bad{stroke:var(--bad);stroke-width:2;fill:none}
+.d-line-mut{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.t{font-size:13px;fill:var(--ink);font-weight:600}
+.ts{font-size:11px;fill:var(--muted)}
+.lab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;fill:var(--accent)}
+.lab-m{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;fill:var(--muted)}
+.al{font-size:11px;fill:var(--ink);font-style:italic}
+.al-acc{font-size:11px;fill:var(--accent);font-style:italic;font-weight:600}
+.al-bad{font-size:11px;fill:var(--bad);font-style:italic;font-weight:600}
+.mk-ink{fill:var(--ink)} .mk-acc{fill:var(--accent)} .mk-bad{fill:var(--bad)} .mk-mut{fill:var(--muted)}
+figure.wide svg{min-width:760px}
+.t-s{font-size:12px}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="Sommaire">
+  <p>Sommaire</p>
+  <ol>
+    <li><a href="#reponses"><span>1</span>L'essentiel en 5 réponses</a></li>
+    <li><a href="#etat-art"><span>2</span>Architectures de données</a></li>
+    <li><a href="#ia-agents"><span>3</span>Brancher l'IA et les agents</a></li>
+    <li><a href="#loi"><span>4</span>Ce que la loi impose</a></li>
+    <li><a href="#cible"><span>5</span>Architecture cible</a></li>
+    <li><a href="#plateforme"><span>6</span>Une plateforme ou deux ?</a></li>
+    <li><a href="#externe"><span>7</span>Interne ou externe ?</a></li>
+    <li><a href="#organisation"><span>8</span>Organisation et contrats</a></li>
+    <li><a href="#securite"><span>9</span>Sécurité des agents</a></li>
+    <li><a href="#feuille"><span>10</span>Feuille de route</a></li>
+    <li><a href="#limites"><span>11</span>Limites de l'étude</a></li>
+    <li><a href="#sources"><span>12</span>Sources</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero">
+  <p class="eyebrow">Étude bibliographique · septembre 2026</p>
+  <h1>Données de santé, IA et agents : restructurer sans perdre le contrôle</h1>
+  <p class="lede">Comment organiser plusieurs bases de données, une plateforme d'IA et des agents autonomes dans une entreprise de santé, en respectant le RGPD, la certification HDS, l'AI Act et l'espace européen des données de santé.</p>
+  <p class="meta">Quatre axes de recherche menés en parallèle : architectures de données · IA et agents · droit · organisation. Date de référence : 24 septembre 2026.</p>
+</header>
+
+<section id="reponses">
+<h2><span class="n">01</span>L'essentiel en 5 réponses</h2>
+<div class="answers">
+  <div class="answer">
+    <span class="verdict">Question 1</span>
+    <p class="q">Faut-il une même plateforme pour les serveurs de données et ceux de l'IA ?</p>
+    <p class="a"><b>Même périmètre de confiance, mais pas la même machine.</b> Données, modèles et agents doivent vivre chez le même type d'hébergeur certifié pour la santé (HDS), dans l'Union européenne, sous les mêmes règles d'accès et le même journal. À l'intérieur, on sépare les zones : stockage, calcul des modèles, agents. C'est l'IA qui vient aux données, jamais l'inverse.</p>
+  </div>
+  <div class="answer">
+    <span class="verdict">Question 2</span>
+    <p class="q">Faut-il confier les systèmes agentiques à des entreprises extérieures ?</p>
+    <p class="a"><b>Déléguer la construction, jamais le contrôle.</b> Un partenaire peut construire des agents, mais sur votre plateforme, avec du code et des réglages qui vous appartiennent. Les données, les droits d'accès et la porte d'entrée des agents restent chez vous. La loi vous laisse responsable, même si le prestataire se trompe.</p>
+  </div>
+  <div class="answer">
+    <span class="verdict">Question 3</span>
+    <p class="q">Comment s'organiser entre interne et externe ?</p>
+    <p class="a"><b>Un petit noyau interne fort, des partenaires sous contrat strict.</b> L'interne garde la plateforme de données, la sécurité, la conformité et le choix des cas d'usage. L'externe apporte les modèles, les outils et des bras. Chaque contrat prévoit la localisation, l'interdiction d'entraîner sur vos données, l'audit et la sortie.</p>
+  </div>
+  <div class="answer">
+    <span class="verdict">Question 4</span>
+    <p class="q">Par où commencer ?</p>
+    <p class="a"><b>Cartographier, pseudonymiser, puis un seul cas d'usage en lecture seule.</b> On inventorie les bases et les accès, on installe un service qui remplace les identités par des codes, et on lance un premier agent qui lit sans jamais écrire. On élargit ensuite, cas par cas.</p>
+  </div>
+  <div class="answer">
+    <span class="verdict">Question 5</span>
+    <p class="q">Qu'est-ce qui est urgent côté loi ?</p>
+    <p class="a"><b>Le 27 septembre 2026.</b> Le décret du 24 mars 2026 sur l'hébergement des données de santé impose alors un stockage dans l'UE ou l'EEE. Il impose aussi une carte publique des accès possibles depuis l'étranger. Tout fournisseur d'IA qui touche des données de santé est concerné.</p>
+  </div>
+</div>
+</section>
+
+<section id="etat-art">
+<h2><span class="n">02</span>Où en sont les architectures de données</h2>
+<p>En dix ans, on est passé de l'entrepôt de données rigide au « lakehouse ». Le lakehouse est un lac de données bon marché auquel on ajoute les garanties d'un entrepôt : modifications fiables, historique, schéma contrôlé. Il repose sur des formats de fichiers ouverts, que n'importe quel outil sait lire. En parallèle, la santé a développé ses propres modèles : les environnements sécurisés où le chercheur vient travailler sur place, et les réseaux fédérés où les données ne bougent pas.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Architecture</th><th>En une phrase</th><th>Force</th><th>Limite</th><th>Pour vous</th></tr></thead>
+<tbody>
+<tr><td>Entrepôt de données</td><td>Données propres, structurées à l'avance, pour les tableaux de bord.</td><td>Fiable, rapide en SQL.</td><td>Rigide. Mal adapté au texte médical, à l'imagerie et à l'IA.</td><td class="mid">Garder pour le pilotage.</td></tr>
+<tr><td>Lac de données</td><td>Tout est stocké brut, on structure à la lecture.</td><td>Peu coûteux, souple.</td><td>Sans règles, il devient un « marécage » ingérable.</td><td class="no">Jamais seul.</td></tr>
+<tr><td>Lakehouse</td><td>Un lac avec les garanties d'un entrepôt, sur formats ouverts.</td><td>Une seule copie sert l'analyse et l'IA. Moins de dépendance fournisseur.</td><td>Demande une équipe compétente.</td><td class="ok">Socle recommandé.</td></tr>
+<tr><td>Data mesh</td><td>Chaque service métier est propriétaire de ses données, publiées comme des « produits ».</td><td>Responsabilise, passe à l'échelle.</td><td>Exige beaucoup de maturité. Gartner le jugeait « obsolète avant maturité » en 2022.</td><td class="mid">En garder l'idée de produit de données.</td></tr>
+<tr><td>Data fabric</td><td>Une couche qui relie les sources grâce à leurs métadonnées.</td><td>Évite de tout déplacer.</td><td>Concept plus que produit.</td><td class="mid">Via le catalogue.</td></tr>
+<tr><td>Environnement sécurisé de recherche</td><td>Le chercheur travaille dans une bulle. Seuls des résultats contrôlés en sortent.</td><td>C'est le modèle de l'EHDS et du NHS.</td><td>Moins confortable pour l'utilisateur.</td><td class="ok">Pour la recherche et les partenaires.</td></tr>
+<tr><td>Réseau fédéré</td><td>Les données restent sur chaque site, l'algorithme voyage.</td><td>Pas de copie centrale.</td><td>Il faut harmoniser les données avant.</td><td class="ok">Pour travailler entre établissements.</td></tr>
+</tbody></table></div>
+
+<h3>Les briques qui font consensus en santé</h3>
+<ul>
+<li><b>FHIR pour échanger, OMOP pour analyser.</b> FHIR est le standard d'échange entre logiciels de santé. OMOP est un modèle commun pour la recherche, utilisé par le réseau international OHDSI. En France, le Comité stratégique des données de santé a retenu OMOP comme fondation du socle commun des entrepôts hospitaliers.</li>
+<li><b>Apache Iceberg comme format de tables.</b> Format ouvert, lisible par de nombreux moteurs. Sa version 3 ajoute le suivi ligne à ligne de l'origine des données.</li>
+<li><b>Un catalogue ouvert.</b> Apache Polaris est devenu projet de premier rang de la fondation Apache en février 2026. Unity Catalog existe aussi en version libre. Le catalogue devient le vrai point de dépendance : c'est lui qui porte les droits et le masquage.</li>
+<li><b>Le lignage comme preuve.</b> Le lignage retrace quelle donnée source a produit quel résultat. OpenLineage est le standard ouvert pour le collecter. Il sert de preuve face à la CNIL et à l'EHDS.</li>
+<li><b>Une couche sémantique.</b> On y définit une fois pour toutes ce que veut dire « séjour », « patient actif » ou « réhospitalisation ». Humains et agents utilisent la même définition. L'initiative Open Semantic Interchange, lancée en 2025, en fait un standard ouvert.</li>
+</ul>
+<div class="callout"><p><b>Signal d'alarme de Gartner, février 2025.</b> D'ici 2026, les organisations abandonneront 60 % des projets d'IA qui ne reposent pas sur des données « prêtes pour l'IA ». La restructuration des données passe donc avant les agents, pas après.</p></div>
+</section>
+
+<section id="ia-agents">
+<h2><span class="n">03</span>Comment brancher l'IA et les agents sur les données</h2>
+<p>Un agent est un modèle de langage placé dans une boucle. Il réfléchit, appelle des outils, lit le résultat et recommence jusqu'à atteindre son but. Tout l'enjeu est de décider quels outils il a le droit d'appeler, et avec quelles données.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Méthode</th><th>Ce que c'est</th><th>Intérêt</th><th>Risque principal</th></tr></thead>
+<tbody>
+<tr><td>RAG</td><td>Le modèle cherche des passages dans vos documents avant de répondre.</td><td>Pas de réentraînement, sources citables.</td><td>L'index de recherche peut être inversé pour retrouver le texte. Un index de dossiers patients est donc une donnée de santé.</td></tr>
+<tr><td>Texte vers SQL</td><td>Le modèle traduit une question en requête sur la base.</td><td>Libre-service sur les données structurées.</td><td>Requêtes fausses mais plausibles. Sur des bases d'entreprise réalistes, le meilleur agent de fin 2024 ne réussissait que 21 % des tâches du test Spider 2.0.</td></tr>
+<tr><td>Couche sémantique</td><td>L'agent interroge des concepts définis, pas des tables brutes.</td><td>Moins d'erreurs, un seul point où appliquer les droits.</td><td>Travail de modélisation au départ.</td></tr>
+<tr><td>MCP</td><td>Protocole standard pour brancher un agent sur un outil ou une base. Lancé par Anthropic en 2024, confié à une fondation de la Linux Foundation en décembre 2025.</td><td>Un connecteur écrit une fois sert pour tous les modèles.</td><td>Descriptions d'outils piégées, détournement d'un connecteur légitime.</td></tr>
+<tr><td>A2A</td><td>Protocole pour que des agents se confient des tâches entre eux. Créé par Google, rejoint la même fondation en août 2026.</td><td>Faire coopérer des agents de fournisseurs différents.</td><td>Erreurs qui se propagent en cascade d'un agent à l'autre.</td></tr>
+<tr><td>Passerelle d'agents</td><td>Point de passage unique entre agents, modèles et outils.</td><td>Identité, droits, quotas et journal au même endroit.</td><td>Point de défaillance unique si mal dimensionnée.</td></tr>
+</tbody></table></div>
+
+<h3>Protéger la vie privée pendant le calcul</h3>
+<ul>
+<li><b>Pseudonymisation.</b> On remplace les identités par des codes, et la table de correspondance est gardée à part. Les données restent personnelles au sens du RGPD, mais le risque baisse fortement.</li>
+<li><b>Apprentissage fédéré.</b> Le modèle voyage vers les données. Exemples réels : dix laboratoires pharmaceutiques concurrents dans le projet MELLODDY, 71 hôpitaux sur six continents pour l'étude FeTS sur les tumeurs cérébrales.</li>
+<li><b>Calcul confidentiel.</b> Les GPU NVIDIA H100 chiffrent les données pendant le calcul. Le surcoût mesuré est inférieur à 5 % pour la plupart des requêtes. Cela protège contre l'opérateur du cloud.</li>
+<li><b>Confidentialité différentielle.</b> On ajoute un bruit calculé aux statistiques publiées. Le NIST a publié son guide d'évaluation en mars 2025.</li>
+<li><b>Données synthétiques.</b> Elles ne garantissent pas l'anonymat : une étude de 2022 montre qu'elles protègent mal, ou alors perdent leur utilité.</li>
+<li><b>Chiffrement homomorphe.</b> Calculer sur des données chiffrées reste 10 à 100 fois plus lent. C'est possible pour des tâches ciblées, pas pour un grand modèle de langage.</li>
+</ul>
+<div class="callout"><p><b>Règle d'or de conception (Anthropic, 2024) :</b> commencer par un enchaînement fixe d'étapes, et ne donner de l'autonomie à un agent que lorsque c'est vraiment nécessaire. Gartner prévoit que plus de 40 % des projets d'IA agentique seront annulés d'ici fin 2027.</p></div>
+</section>
+<section id="loi">
+<h2><span class="n">04</span>Ce que la loi impose à l'architecture</h2>
+<p>Chaque règle se traduit par un choix technique précis. Le tableau se lit de gauche à droite : le texte, ce qu'il dit, ce qu'il change dans vos serveurs.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Texte</th><th>Ce qu'il dit</th><th>Conséquence technique</th></tr></thead>
+<tbody>
+<tr><td>RGPD art. 9, 25, 35</td><td>Les données de santé sont interdites de traitement, sauf exceptions. La protection doit être prévue dès la conception. Une analyse d'impact est obligatoire à grande échelle.</td><td>Une analyse d'impact par cas d'usage d'IA. On n'envoie à un modèle que les colonnes nécessaires.</td></tr>
+<tr><td>RGPD transferts, lignes directrices EDPB 05/2021</td><td>Un simple accès à distance depuis un pays hors UE compte comme un transfert.</td><td>Cartographier aussi les accès des administrateurs, du support éditeur et des API de modèles, pas seulement le lieu de stockage.</td></tr>
+<tr><td>Certification HDS, référentiel 2024</td><td>Tout hébergeur de données de santé pour un tiers doit être certifié. Hébergement physique dans l'Espace économique européen.</td><td>Lakehouse, index de recherche, journaux contenant des questions d'utilisateurs et modèles hébergés : tout chez un hébergeur certifié.</td></tr>
+<tr><td>Décret n° 2026-209 du 24 mars 2026</td><td>À partir du 27 septembre 2026 : stockage dans l'UE ou l'EEE, carte publique des accès étrangers possibles, contrats qui nomment les lois étrangères applicables.</td><td>Exiger cette carte de chaque fournisseur de cloud, de logiciel en ligne et d'API d'IA.</td></tr>
+<tr><td>Pseudonymisation : EDPB 01/2025 et Cour de justice, affaire SRB, 4 sept. 2025</td><td>La table de correspondance doit être gardée à part. Pour un destinataire qui ne peut pas ré-identifier, les données peuvent ne plus être personnelles.</td><td>Un service de pseudonymisation séparé, avec un coffre de clés à part. Les zones d'IA ne reçoivent que des données pseudonymisées.</td></tr>
+<tr><td>Avis EDPB 28/2024 sur les modèles d'IA</td><td>Un modèle entraîné sur des données personnelles n'est pas anonyme par défaut.</td><td>Un modèle affiné sur vos données patients se protège comme une donnée de santé. Le RAG, qui laisse les données dans la base, est souvent plus défendable.</td></tr>
+<tr><td>Note CNIL et CIANum sur l'IA agentique, 20 juillet 2026</td><td>Les agents amplifient les risques : mémoire persistante, circulation entre services, erreurs en cascade.</td><td>Droits minimaux par agent, mémoire limitée dans le temps, trace de chaque appel d'outil, validation humaine des actions sur les personnes.</td></tr>
+<tr><td>AI Act, modifié par le règlement 2026/1744</td><td>Obligations « haut risque » repoussées au 2 décembre 2027. Pour les dispositifs médicaux, au 2 août 2028. Journaux gardés au moins 6 mois.</td><td>Registre des cas d'usage d'IA et de leur niveau de risque. Journal horodaté et inaltérable des entrées, sorties, versions de modèle et validations humaines.</td></tr>
+<tr><td>Règlement dispositifs médicaux</td><td>Une IA qui aide au diagnostic ou au traitement peut devenir un dispositif médical, soumis à marquage CE.</td><td>Séparer clairement les agents administratifs des agents d'aide à la décision médicale.</td></tr>
+<tr><td>EHDS, règlement 2025/327</td><td>Application générale le 26 mars 2027. Réutilisation des données à partir du 26 mars 2029, uniquement dans des environnements sécurisés d'où ne sortent que des résultats non personnels.</td><td>Catalogue de vos jeux de données, formats standards, bulle sécurisée pour la recherche.</td></tr>
+<tr><td>Loi SREN art. 31, décret du 14 avril 2026</td><td>Les administrations qui confient des données sensibles à un cloud doivent passer par une offre qualifiée SecNumCloud.</td><td>Obligatoire si vous traitez pour le compte d'un client public. Sinon recommandé pour se protéger des lois étrangères.</td></tr>
+<tr><td>Cloud Act et FISA (États-Unis)</td><td>Un fournisseur américain peut être contraint de livrer des données, où qu'elles soient stockées. Microsoft France l'a reconnu sous serment au Sénat en juin 2025.</td><td>Un cloud américain, même hébergé en Europe, reste exposé. Des clés de chiffrement gérées par vous réduisent le risque sans l'annuler.</td></tr>
+<tr><td>NIS2</td><td>La santé est un secteur hautement critique. La loi française de transposition n'est pas encore votée : débat à l'Assemblée prévu à partir du 7 octobre 2026.</td><td>Détection centralisée des incidents, sécurité des fournisseurs, sauvegardes isolées. Le référentiel ReCyF de l'ANSSI peut servir de cible dès maintenant.</td></tr>
+</tbody></table></div>
+<div class="callout"><p><b>À ne pas anticiper.</b> Le volet « données » du Digital Omnibus propose d'assouplir le RGPD pour l'IA. Il est encore en négociation en septembre 2026. Rien ne doit être conçu en comptant dessus.</p></div>
+</section>
+
+<section id="cible">
+<h2><span class="n">05</span>L'architecture cible proposée</h2>
+<p>Le schéma suit le trajet d'une donnée, de gauche à droite. Elle entre depuis les logiciels existants, perd son identité en chemin, devient un produit de données, puis n'est accessible aux agents qu'à travers une seule porte.</p>
+<figure class="wide">
+<div class="svgwrap">
+<svg viewBox="0 0 1080 560" role="img" aria-label="Architecture cible : les sources alimentent un lakehouse à trois couches dans un périmètre certifié HDS ; les données sont pseudonymisées entre la couche brute et la couche nettoyée ; les agents et utilisateurs n'y accèdent que par une passerelle unique.">
+<defs>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-ink"/></marker>
+<marker id="a1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-acc"/></marker>
+<marker id="a1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-mut"/></marker>
+</defs>
+<rect x="185" y="40" width="730" height="490" rx="10" class="d-perim"/>
+<text x="200" y="60" class="lab">PÉRIMÈTRE DE CONFIANCE · HÉBERGEUR CERTIFIÉ HDS · STOCKAGE UE/EEE</text>
+
+<text x="20" y="82" class="lab-m">SOURCES</text>
+<rect x="20" y="95" width="140" height="40" rx="4" class="d-box"/><text x="90" y="120" text-anchor="middle" class="t">Dossier patient</text>
+<rect x="20" y="145" width="140" height="40" rx="4" class="d-box"/><text x="90" y="170" text-anchor="middle" class="t">Laboratoire</text>
+<rect x="20" y="195" width="140" height="40" rx="4" class="d-box"/><text x="90" y="220" text-anchor="middle" class="t">Imagerie</text>
+<rect x="20" y="245" width="140" height="40" rx="4" class="d-box"/><text x="90" y="270" text-anchor="middle" class="t t-s">Facturation · CRM</text>
+<rect x="20" y="295" width="140" height="40" rx="4" class="d-box"/><text x="90" y="320" text-anchor="middle" class="t t-s">Bases historiques</text>
+<path d="M160,115 H172 M160,165 H172 M160,215 H172 M160,265 H172 M160,315 H172 M172,115 V315" class="d-line"/>
+<path d="M172,115 H198" class="d-line" marker-end="url(#a1)"/>
+
+<rect x="200" y="95" width="140" height="40" rx="4" class="d-box"/>
+<text x="270" y="112" text-anchor="middle" class="t">Ingestion</text>
+<text x="270" y="127" text-anchor="middle" class="ts">FHIR · flux continus</text>
+<rect x="200" y="155" width="140" height="40" rx="4" class="d-acc"/>
+<text x="270" y="172" text-anchor="middle" class="t t-s">Pseudonymisation</text>
+<text x="270" y="187" text-anchor="middle" class="ts">service séparé</text>
+<rect x="200" y="225" width="140" height="44" rx="4" class="d-warn"/>
+<text x="270" y="243" text-anchor="middle" class="t">Coffre de clés</text>
+<text x="270" y="259" text-anchor="middle" class="ts">accès nominatif, tracé</text>
+<path d="M270,195 V223" class="d-line" marker-end="url(#a1)"/>
+<text x="277" y="213" class="al">clés</text>
+
+<rect x="375" y="70" width="200" height="300" rx="8" class="d-zone"/>
+<text x="387" y="86" class="lab-m">LAKEHOUSE · FORMAT OUVERT</text>
+<rect x="390" y="95" width="170" height="40" rx="4" class="d-box"/>
+<text x="475" y="112" text-anchor="middle" class="t">Bronze · brut</text>
+<text x="475" y="127" text-anchor="middle" class="ts">identifiant, sans humain</text>
+<rect x="390" y="215" width="170" height="40" rx="4" class="d-box"/>
+<text x="475" y="232" text-anchor="middle" class="t t-s">Argent · pseudonymisé</text>
+<text x="475" y="247" text-anchor="middle" class="ts">normalisé OMOP</text>
+<rect x="390" y="315" width="170" height="40" rx="4" class="d-box"/>
+<text x="475" y="332" text-anchor="middle" class="t t-s">Or · produits de données</text>
+<text x="475" y="347" text-anchor="middle" class="ts">un par finalité</text>
+<path d="M340,115 H388" class="d-line" marker-end="url(#a1)"/>
+<text x="357" y="108" text-anchor="middle" class="al">écrit</text>
+<path d="M475,135 V213" class="d-line" marker-end="url(#a1)"/>
+<path d="M340,175 H473" class="d-line-acc"/>
+<text x="480" y="195" class="al-acc">codes à la place</text>
+<text x="480" y="207" class="al-acc">des identités</text>
+<path d="M475,255 V313" class="d-line" marker-end="url(#a1)"/>
+<text x="482" y="289" class="al">sélectionne</text>
+
+<rect x="595" y="95" width="100" height="260" rx="6" class="d-box"/>
+<text x="645" y="200" text-anchor="middle" class="t">Couche</text>
+<text x="645" y="216" text-anchor="middle" class="t">sémantique</text>
+<text x="645" y="236" text-anchor="middle" class="ts">+ catalogue</text>
+<text x="645" y="250" text-anchor="middle" class="ts">+ lignage</text>
+<path d="M560,335 H593" class="d-line" marker-end="url(#a1)"/>
+
+<rect x="750" y="95" width="150" height="50" rx="4" class="d-box"/>
+<text x="825" y="116" text-anchor="middle" class="t">Modèles d'IA</text>
+<text x="825" y="132" text-anchor="middle" class="ts">hébergés · GPU dédiés</text>
+<rect x="750" y="195" width="150" height="70" rx="6" class="d-acc"/>
+<text x="825" y="224" text-anchor="middle" class="t t-s">Passerelle d'agents</text>
+<text x="825" y="242" text-anchor="middle" class="ts">identité · droits · journal</text>
+<rect x="750" y="305" width="150" height="40" rx="4" class="d-box"/>
+<text x="825" y="322" text-anchor="middle" class="t">Outils MCP</text>
+<text x="825" y="337" text-anchor="middle" class="ts">lecture seule</text>
+<rect x="750" y="385" width="150" height="40" rx="4" class="d-box"/>
+<text x="825" y="410" text-anchor="middle" class="t t-s">Index de recherche</text>
+<path d="M825,195 V147" class="d-line" marker-end="url(#a1)"/>
+<text x="832" y="175" class="al">génère</text>
+<path d="M825,265 V303" class="d-line" marker-end="url(#a1)"/>
+<text x="832" y="289" class="al">appelle</text>
+<path d="M750,325 H697" class="d-line" marker-end="url(#a1)"/>
+<text x="723" y="318" text-anchor="middle" class="al">interroge</text>
+<path d="M825,345 V383" class="d-line" marker-end="url(#a1)"/>
+<text x="832" y="369" class="al">cherche</text>
+
+<rect x="940" y="85" width="120" height="62" rx="4" class="d-ext"/>
+<text x="1000" y="105" text-anchor="middle" class="t">API externe</text>
+<text x="1000" y="120" text-anchor="middle" class="ts">en option</text>
+<text x="1000" y="135" text-anchor="middle" class="ts">données anonymes</text>
+<path d="M900,120 H938" class="d-line-mut" marker-end="url(#a1m)"/>
+
+<text x="940" y="182" class="lab-m">UTILISATEURS</text>
+<rect x="940" y="195" width="120" height="36" rx="4" class="d-box"/><text x="1000" y="218" text-anchor="middle" class="t">Agents métier</text>
+<rect x="940" y="241" width="120" height="36" rx="4" class="d-box"/><text x="1000" y="264" text-anchor="middle" class="t">Analystes</text>
+<rect x="940" y="287" width="120" height="36" rx="4" class="d-box"/><text x="1000" y="310" text-anchor="middle" class="t">Chercheurs</text>
+<rect x="940" y="333" width="120" height="36" rx="4" class="d-box"/><text x="1000" y="356" text-anchor="middle" class="t">Partenaires</text>
+<path d="M940,213 H902" class="d-line-acc" marker-end="url(#a1g)"/>
+<path d="M940,259 L902,225" class="d-line-acc" marker-end="url(#a1g)"/>
+<path d="M940,305 L902,240" class="d-line-acc" marker-end="url(#a1g)"/>
+<path d="M940,351 L902,255" class="d-line-acc" marker-end="url(#a1g)"/>
+
+<rect x="200" y="470" width="700" height="40" rx="4" class="d-zone"/>
+<text x="550" y="495" text-anchor="middle" class="t">Journal d'audit unique · détection d'incidents · registre IA et analyses d'impact</text>
+</svg>
+</div>
+<figcaption><b>Une seule porte d'entrée pour les agents.</b> Les identités sont remplacées par des codes entre la couche brute et la couche nettoyée ; la table de correspondance vit dans un coffre séparé. Aucun utilisateur ni agent ne touche directement une base : tout passe par la passerelle, qui vérifie qui demande, ce qu'il a le droit de voir, et garde une trace. Une API de modèle externe n'est possible qu'avec des données non personnelles.</figcaption>
+</figure>
+<h3>Le rôle de chaque zone</h3>
+<ul>
+<li><b>Sources.</b> On ne les remplace pas d'un coup. On capte leurs changements en continu vers le lakehouse. C'est la réponse à la question des bases multiples : une copie gouvernée au lieu de liens directs entre bases.</li>
+<li><b>Bronze.</b> Données brutes, encore identifiantes. Seuls les traitements automatiques y ont accès, aucun humain ni agent.</li>
+<li><b>Argent.</b> Données pseudonymisées et mises au format commun OMOP. C'est la base de travail.</li>
+<li><b>Or.</b> Un produit de données par finalité déclarée : « suivi qualité », « étude X », « assistant facturation ». Chaque produit a un responsable, une durée de conservation et une liste d'utilisateurs autorisés.</li>
+<li><b>Couche sémantique et catalogue.</b> Les définitions communes, la liste des jeux de données et la traçabilité de leur origine. C'est aussi ce qu'exigera l'EHDS en 2029.</li>
+<li><b>Plateforme IA.</b> Modèles hébergés sur des GPU dédiés, index de recherche, registre des versions de modèles et jeux d'évaluation.</li>
+<li><b>Passerelle d'agents.</b> Le seul point d'entrée. Elle porte l'identité de l'utilisateur final, pas un compte technique tout-puissant.</li>
+</ul>
+</section>
+<section id="plateforme">
+<h2><span class="n">06</span>Question 1 : une plateforme ou deux ?</h2>
+<p>La vraie question n'est pas « un serveur ou deux », mais « est-ce que les données sortent du périmètre de confiance pour aller vers l'IA ». Le schéma compare les deux logiques.</p>
+<figure class="wide">
+<div class="svgwrap">
+<svg viewBox="0 0 1000 270" role="img" aria-label="Comparaison : à gauche, les données de santé sont copiées vers une IA hors du périmètre, et index, journaux et modèle restent chez le tiers ; à droite, le modèle est dans le périmètre à côté des données et seul un résultat autorisé en sort.">
+<defs>
+<marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-ink"/></marker>
+<marker id="b1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-acc"/></marker>
+<marker id="b1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-bad"/></marker>
+</defs>
+<text x="20" y="28" class="t">A · Les données vont vers l'IA</text>
+<text x="20" y="44" class="al-bad">à éviter</text>
+<rect x="20" y="60" width="210" height="190" rx="8" class="d-perim"/>
+<text x="32" y="78" class="lab">VOTRE PÉRIMÈTRE HDS</text>
+<rect x="45" y="125" width="160" height="56" rx="4" class="d-box"/>
+<text x="125" y="150" text-anchor="middle" class="t t-s">Données de santé</text>
+<text x="125" y="167" text-anchor="middle" class="ts">bases, lakehouse</text>
+<rect x="310" y="125" width="160" height="56" rx="4" class="d-bad"/>
+<text x="390" y="150" text-anchor="middle" class="t t-s">IA chez un tiers</text>
+<text x="390" y="167" text-anchor="middle" class="ts">hors périmètre</text>
+<path d="M205,153 H308" class="d-line-bad" marker-end="url(#b1r)"/>
+<text x="257" y="143" text-anchor="middle" class="al-bad">copie</text>
+<text x="390" y="205" text-anchor="middle" class="al-bad">index, journaux, modèle affiné</text>
+<text x="390" y="220" text-anchor="middle" class="al-bad">restent chez le tiers</text>
+
+<path d="M500,20 V255" style="stroke:var(--rule);stroke-width:1"/>
+
+<text x="530" y="28" class="t">B · L'IA vient aux données</text>
+<text x="530" y="44" class="al-acc">recommandé</text>
+<rect x="530" y="60" width="290" height="190" rx="8" class="d-perim"/>
+<text x="542" y="78" class="lab">VOTRE PÉRIMÈTRE HDS</text>
+<rect x="550" y="92" width="120" height="50" rx="4" class="d-box"/>
+<text x="610" y="115" text-anchor="middle" class="t">Données</text>
+<text x="610" y="131" text-anchor="middle" class="ts">pseudonymisées</text>
+<rect x="550" y="185" width="120" height="50" rx="4" class="d-box"/>
+<text x="610" y="208" text-anchor="middle" class="t">Modèle d'IA</text>
+<text x="610" y="224" text-anchor="middle" class="ts">GPU dédiés</text>
+<rect x="695" y="138" width="110" height="50" rx="4" class="d-acc"/>
+<text x="750" y="160" text-anchor="middle" class="t">Contrôle</text>
+<text x="750" y="176" text-anchor="middle" class="ts">de sortie</text>
+<path d="M610,142 V183" class="d-line" marker-end="url(#b1)"/>
+<text x="617" y="167" class="al">lu sur place</text>
+<path d="M670,205 L693,180" class="d-line" marker-end="url(#b1)"/>
+<rect x="870" y="138" width="110" height="50" rx="4" class="d-box"/>
+<text x="925" y="167" text-anchor="middle" class="t">Utilisateur</text>
+<path d="M805,163 H868" class="d-line-acc" marker-end="url(#b1g)"/>
+<text x="825" y="154" class="al-acc">résultat</text>
+</svg>
+</div>
+<figcaption><b>Ce qui change, c'est la flèche qui traverse la frontière.</b> En A, des copies de données de santé quittent votre périmètre, et avec elles tout ce que l'IA fabrique : index, journaux, modèle affiné. En B, seul un résultat autorisé traverse la frontière, après un contrôle de sortie.</figcaption>
+</figure>
+<h3>Pourquoi le même périmètre</h3>
+<ul>
+<li><b>Tout ce que l'IA produit reste une donnée de santé.</b> Un index de recherche peut être inversé. Un modèle affiné peut recracher des extraits, selon l'avis 28/2024 du comité européen de la protection des données. Ces objets doivent donc vivre au même endroit que les données.</li>
+<li><b>Le décret de mars 2026 vise tous les hébergeurs.</b> Un modèle hébergé qui reçoit des données de santé est concerné par le stockage dans l'UE ou l'EEE et par la carte des accès étrangers.</li>
+<li><b>Moins de copies, moins de risques.</b> Le principe « amener le calcul aux données » est celui du NHS, de l'EHDS et de la Mayo Clinic. Cette dernière parle de « données derrière une vitre » : les développeurs viennent travailler dans l'environnement, les modèles sortent, les données jamais.</li>
+</ul>
+<h3>Pourquoi pas la même machine</h3>
+<ul>
+<li><b>Les GPU se gèrent à part.</b> Ils coûtent cher, se partagent entre projets et se dimensionnent autrement que le stockage.</li>
+<li><b>Un agent compromis ne doit pas tout voir.</b> L'OWASP pose en 2026 un principe de « moindre autonomie ». Chaque agent reçoit sa propre identité et ses propres droits, sur un réseau cloisonné.</li>
+<li><b>Séparer ce qui pilote de ce qui exécute.</b> Les règles, les identités et le registre des modèles d'un côté. Les requêtes et le calcul de l'autre. Si l'un tombe, l'autre continue.</li>
+</ul>
+</section>
+
+<section id="externe">
+<h2><span class="n">07</span>Question 2 : interne ou externe ?</h2>
+<p>Il ne faut pas trancher en bloc. Un système agentique se découpe en couches, et chaque couche a sa bonne réponse.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Couche</th><th>Qui la tient</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Données, finalités, droits d'accès</td><td class="ok">Interne, toujours</td><td>Vous restez responsable de traitement au sens du RGPD, quoi que fasse le prestataire.</td></tr>
+<tr><td>Passerelle d'agents, journal, catalogue</td><td class="ok">Interne</td><td>C'est le point de contrôle. Le confier à un tiers revient à lui confier les clés.</td></tr>
+<tr><td>Plateforme technique : lakehouse, GPU</td><td class="mid">Hébergeur certifié, exploité avec vous</td><td>Hébergeur HDS obligatoire. Formats ouverts pour pouvoir partir.</td></tr>
+<tr><td>Modèles d'IA</td><td class="mid">Achetés ou libres, hébergés chez vous</td><td>Personne ne réentraîne un grand modèle en interne. On choisit, on héberge, on évalue.</td></tr>
+<tr><td>Agents et cas d'usage</td><td class="mid">Co-construits avec un partenaire</td><td>Le partenaire apporte la vitesse. Le code, les réglages et les jeux de tests vous appartiennent.</td></tr>
+<tr><td>Outils du marché, par exemple l'aide à la rédaction dans le dossier patient</td><td class="mid">Achetés</td><td>Pour les usages banalisés, l'achat gagne. Contrat renforcé et analyse d'impact obligatoires.</td></tr>
+</tbody></table></div>
+
+<h3>Ce que disent les études</h3>
+<ul>
+<li><b>MIT NANDA, 2025.</b> Les projets menés avec des fournisseurs ou partenaires réussiraient environ deux fois plus souvent que les développements purement internes : 67 % contre 33 %. À prendre comme un indice, pas une preuve : l'échantillon est petit, l'étude n'est pas relue par des pairs, et ses auteurs vendent des solutions agentiques.</li>
+<li><b>Gartner, juin 2025.</b> Plus de 40 % des projets d'IA agentique seront annulés d'ici fin 2027. Gartner dénonce aussi l'« agent washing » : seuls environ 130 fournisseurs dits « agentiques » le seraient vraiment.</li>
+<li><b>McKinsey, novembre 2025.</b> 62 % des organisations expérimentent des agents, 23 % en déploient à l'échelle quelque part, et seulement 39 % voient un effet sur leurs résultats financiers.</li>
+<li><b>NHS England et Palantir, contre-exemple.</b> Le contrat de la plateforme fédérée, attribué en 2023, est un abonnement qui ne laisse aucune propriété intellectuelle au NHS. En 2026, son coût complet a été réévalué à la hausse et un débat parlementaire a eu lieu. C'est le cas d'école de la dépendance fournisseur.</li>
+<li><b>AP-HP, exemple inverse.</b> L'entrepôt de données de santé a été construit en interne sur des outils libres, dans un centre certifié HDS, avec un comité scientifique et éthique qui inclut des patients.</li>
+</ul>
+
+<h3>Où héberger les modèles</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Option</th><th>Exemples vérifiés</th><th>Avantage</th><th>Risque</th></tr></thead>
+<tbody>
+<tr><td>Modèles libres hébergés chez vous</td><td>gpt-oss d'OpenAI, sous licence Apache 2.0 depuis août 2025. Mistral en version auto-hébergée.</td><td>Rien ne sort. Pas d'exposition aux lois étrangères.</td><td>Il faut des GPU et une équipe. La licence Llama exclut les résidents de l'UE pour ses modèles multimodaux : à faire vérifier par un juriste.</td></tr>
+<tr><td>Cloud qualifié SecNumCloud</td><td>OVHcloud Bare Metal Pod avec GPU. Outscale, qui propose les modèles Mistral en service. S3NS, qualifié le 17 décembre 2025.</td><td>Protection contre les lois étrangères, reconnue par l'ANSSI.</td><td>S3NS repose sur la technologie Google, ce qui laisse une dépendance technique.</td></tr>
+<tr><td>Qualification en cours</td><td>Scaleway, choisi en avril 2026 pour héberger le Health Data Hub, certifié HDS mais pas encore SecNumCloud. Bleu, pas encore qualifié non plus.</td><td>Certifiés HDS.</td><td>Vérifier le statut sur la liste de l'ANSSI avant de signer.</td></tr>
+<tr><td>API des grands fournisseurs</td><td>OpenAI avec résidence des données en Europe. Anthropic avec zéro rétention sur accord.</td><td>Les modèles les plus performants.</td><td>Exposition au Cloud Act. À réserver aux données anonymisées ou non sensibles.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="organisation">
+<h2><span class="n">08</span>Question 3 : l'organisation entre interne et externe</h2>
+<p>Le modèle le plus répandu est un centre qui fixe les règles et fournit la plateforme, avec des équipes métier qui construisent leurs usages dessus. McKinsey l'appelle le modèle « en étoile ».</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Rôle</th><th>Interne ou externe</th><th>Mission</th></tr></thead>
+<tbody>
+<tr><td>Équipe plateforme de données</td><td class="ok">Interne</td><td>Lakehouse, pseudonymisation, catalogue, passerelle d'agents.</td></tr>
+<tr><td>Comité IA et données</td><td class="ok">Interne</td><td>Direction, délégué à la protection des données, responsable sécurité, référent médical, métiers. Valide chaque cas d'usage et son niveau de risque.</td></tr>
+<tr><td>Propriétaires de produits de données</td><td class="ok">Interne, dans les métiers</td><td>Un responsable par produit de données : qualité, finalité, accès.</td></tr>
+<tr><td>Équipes projets IA</td><td class="mid">Mixte</td><td>Un chef de produit interne avec des développeurs partenaires.</td></tr>
+<tr><td>Hébergeur, éditeurs de modèles</td><td class="mid">Externe</td><td>Sous contrat, avec clauses renforcées.</td></tr>
+</tbody></table></div>
+<h3>Les dix clauses à exiger de tout prestataire d'IA</h3>
+<p>Les clauses types européennes pour l'achat d'IA, mises à jour en mars 2025, sont un bon point de départ. Elles ont été écrites pour les acheteurs publics mais se transposent au privé.</p>
+<ol>
+<li><b>Localisation.</b> Hébergement dans l'EEE, certification HDS, et carte des accès depuis l'étranger.</li>
+<li><b>Aucun entraînement sur vos données.</b> Selon la CNIL, un fournisseur qui réutilise vos données pour ses modèles devient responsable de traitement à part entière.</li>
+<li><b>Conservation.</b> Zéro rétention ou durée maximale écrite, avec les exceptions nommées.</li>
+<li><b>Audit.</b> Droit d'audit, accès aux journaux des agents, résultats des tests d'attaque.</li>
+<li><b>Sous-traitants.</b> Liste fermée, accord préalable, droit de refus.</li>
+<li><b>Incidents.</b> Délai de notification compatible avec les 72 heures du RGPD et avec NIS2.</li>
+<li><b>Réversibilité.</b> Export des données, des réglages d'agents et des jeux de tests. Propriété du code spécifique.</li>
+<li><b>Propriété des questions et des réponses.</b> Elles vous appartiennent.</li>
+<li><b>Rôles AI Act.</b> Qui est fournisseur, qui est déployeur. Qui devient fournisseur en cas d'adaptation du modèle.</li>
+<li><b>Continuité.</b> Que se passe-t-il si l'éditeur du logiciel sous-jacent coupe les mises à jour.</li>
+</ol>
+<p>Le Data Act européen interdit les frais de changement de fournisseur cloud à partir du 12 janvier 2027. Partir devient moins cher, à condition d'avoir prévu la sortie dans le contrat.</p>
+</section>
+<section id="securite">
+<h2><span class="n">09</span>Sécurité des agents : le trajet d'une question</h2>
+<p>Voici ce qui se passe quand un collaborateur pose une question à un agent. Chaque étape est un point de contrôle.</p>
+<figure class="wide">
+<div class="svgwrap">
+<svg viewBox="0 0 1000 250" role="img" aria-label="Trajet d'une question : utilisateur, agent, passerelle qui vérifie les droits et journalise, outil en lecture seule, couche sémantique sur vue pseudonymisée, contrôle de sortie, puis retour de la réponse avec ses sources. L'agent n'a pas d'outil d'envoi vers l'extérieur.">
+<defs>
+<marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-ink"/></marker>
+<marker id="c1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-acc"/></marker>
+</defs>
+<path d="M920,80 V40 H80 V78" class="d-line-acc" marker-end="url(#c1g)"/>
+<text x="500" y="32" text-anchor="middle" class="al-acc">réponse, avec les sources citées</text>
+
+<rect x="10" y="80" width="140" height="60" rx="4" class="d-box"/>
+<text x="80" y="105" text-anchor="middle" class="t">Utilisateur</text>
+<text x="80" y="122" text-anchor="middle" class="ts">question en français</text>
+<rect x="178" y="80" width="140" height="60" rx="4" class="d-box"/>
+<text x="248" y="105" text-anchor="middle" class="t">Agent</text>
+<text x="248" y="122" text-anchor="middle" class="ts">choisit un outil</text>
+<rect x="346" y="80" width="140" height="60" rx="4" class="d-acc"/>
+<text x="416" y="105" text-anchor="middle" class="t">Passerelle</text>
+<text x="416" y="122" text-anchor="middle" class="ts">vérifie les droits</text>
+<rect x="514" y="80" width="140" height="60" rx="4" class="d-box"/>
+<text x="584" y="105" text-anchor="middle" class="t">Outil MCP</text>
+<text x="584" y="122" text-anchor="middle" class="ts">lecture seule</text>
+<rect x="682" y="80" width="140" height="60" rx="4" class="d-box"/>
+<text x="752" y="105" text-anchor="middle" class="t t-s">Couche sémantique</text>
+<text x="752" y="122" text-anchor="middle" class="ts">vue pseudonymisée</text>
+<rect x="850" y="80" width="140" height="60" rx="4" class="d-acc"/>
+<text x="920" y="105" text-anchor="middle" class="t t-s">Contrôle de sortie</text>
+<text x="920" y="122" text-anchor="middle" class="ts">pas de données brutes</text>
+
+<path d="M150,110 H176" class="d-line" marker-end="url(#c1)"/>
+<path d="M318,110 H344" class="d-line" marker-end="url(#c1)"/>
+<path d="M486,110 H512" class="d-line" marker-end="url(#c1)"/>
+<path d="M654,110 H680" class="d-line" marker-end="url(#c1)"/>
+<path d="M822,110 H848" class="d-line" marker-end="url(#c1)"/>
+
+<rect x="178" y="190" width="140" height="44" rx="4" class="d-bad"/>
+<text x="248" y="210" text-anchor="middle" class="t">Envoi externe</text>
+<text x="248" y="225" text-anchor="middle" class="ts">web, e-mail</text>
+<path d="M248,140 V188" class="d-line-bad" style="stroke-dasharray:4 4"/>
+<path d="M240,157 L256,173 M256,157 L240,173" class="d-line-bad"/>
+<text x="262" y="169" class="al-bad">interdit</text>
+
+<rect x="346" y="190" width="140" height="44" rx="4" class="d-zone"/>
+<text x="416" y="210" text-anchor="middle" class="t">Journal d'audit</text>
+<text x="416" y="225" text-anchor="middle" class="ts">qui, quoi, quand</text>
+<path d="M416,140 V188" class="d-line-mut" marker-end="url(#c1)"/>
+<text x="423" y="169" class="al">trace</text>
+</svg>
+</div>
+<figcaption><b>L'agent qui lit des données de santé n'a aucun moyen d'en envoyer dehors.</b> La flèche rouge barrée est la règle la plus importante du schéma. Un agent qui réunit trois capacités peut être piégé pour faire fuiter des données : accès à des données privées, lecture de contenus non fiables, et envoi vers l'extérieur. On retire toujours au moins l'une des trois.</figcaption>
+</figure>
+<h3>Six règles tirées de l'OWASP, de l'ANSSI et de la CNIL</h3>
+<ol>
+<li><b>Ne jamais réunir les trois capacités dangereuses</b> dans un même agent. C'est la « trifecta létale » décrite par Simon Willison en juin 2025.</li>
+<li><b>Lecture seule par défaut.</b> Toute écriture ou action sur une personne passe par une validation humaine. L'ANSSI le recommande depuis son guide d'avril 2024 sur l'IA générative.</li>
+<li><b>L'identité de l'utilisateur, pas un compte technique.</b> En juillet 2025, un agent branché sur une base Supabase avec un compte tout-puissant a recopié des données sensibles à cause d'un ticket client piégé.</li>
+<li><b>Des outils étroits plutôt que des outils ouverts.</b> Un outil « statistiques de séjours par service » plutôt qu'un accès SQL libre.</li>
+<li><b>Tracer sans copier.</b> On journalise chaque appel d'outil. On désactive la capture du texte des questions dans les outils de supervision, sinon les journaux deviennent eux-mêmes des données de santé.</li>
+<li><b>Tester les attaques.</b> Injection de consignes cachées dans un document, fuite de données, dérive d'un agent. L'OWASP a publié en décembre 2025 son top 10 des risques propres aux agents.</li>
+</ol>
+<div class="callout"><p><b>Alerte de l'ANSSI, avril 2026.</b> Le bulletin CERTFR-2026-ACT-016 déconseille de déployer en production les outils qui automatisent le poste de travail avec un agent. Il recommande de les limiter à un bac à sable, sans données de production, sans secrets et sans données personnelles.</p></div>
+</section>
+
+<section id="feuille">
+<h2><span class="n">10</span>Feuille de route</h2>
+<p>Les étapes suivent un ordre réel : chacune suppose la précédente.</p>
+<ol class="steps">
+<li><div><b>Cartographier.</b> Inventaire des bases, des flux, des accès depuis l'étranger et des fournisseurs. Registre des traitements à jour. C'est aussi ce qu'exige le décret du 24 mars 2026.</div></li>
+<li><div><b>Choisir l'hébergement.</b> Hébergeur certifié HDS au minimum. SecNumCloud si vous avez des clients publics ou si vous voulez être à l'abri des lois étrangères.</div></li>
+<li><div><b>Poser le socle.</b> Lakehouse en format ouvert, service de pseudonymisation et coffre de clés, catalogue et lignage. Mise au format OMOP de la couche argent.</div></li>
+<li><div><b>Installer la passerelle.</b> Identités par agent, droits, journal unique, avant le premier agent.</div></li>
+<li><div><b>Premier cas d'usage.</b> Un agent en lecture seule sur un produit de données « or », sans risque médical. Analyse d'impact, jeux de tests, validation par le comité.</div></li>
+<li><div><b>Élargir.</b> Nouveaux cas d'usage un par un. Bulle sécurisée pour la recherche. Préparation au catalogue EHDS.</div></li>
+</ol>
+<h3>Les dates qui s'imposent à vous</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Ce qui entre en application</th></tr></thead>
+<tbody>
+<tr><td class="mono">27 sept. 2026</td><td>Décret sur l'hébergement des données de santé : stockage UE ou EEE, carte des accès étrangers, contrats renforcés.</td></tr>
+<tr><td class="mono">7 oct. 2026</td><td>Début prévu du débat à l'Assemblée sur la loi qui transpose NIS2.</td></tr>
+<tr><td class="mono">12 janv. 2027</td><td>Data Act : fin des frais de changement de fournisseur cloud.</td></tr>
+<tr><td class="mono">26 mars 2027</td><td>EHDS : application générale et désignation des organismes nationaux d'accès aux données.</td></tr>
+<tr><td class="mono">2 déc. 2027</td><td>AI Act : obligations des systèmes d'IA à haut risque de l'annexe III.</td></tr>
+<tr><td class="mono">2 août 2028</td><td>AI Act : obligations pour l'IA intégrée à des produits réglementés, dont les dispositifs médicaux.</td></tr>
+<tr><td class="mono">26 mars 2029</td><td>EHDS : début de la réutilisation des données de santé via les environnements sécurisés.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="limites">
+<h2><span class="n">11</span>Limites de l'étude</h2>
+<div class="callout"><p><b>Ce document n'est pas un avis juridique.</b> Il doit être validé par votre délégué à la protection des données et par un avocat avant toute décision engageante.</p></div>
+<ul>
+<li><b>Méthode.</b> Le réseau de l'environnement de recherche bloquait la lecture complète de la plupart des pages. Les faits viennent des extraits des moteurs de recherche, recoupés entre plusieurs sources. Les textes officiels n'ont pas été lus en entier.</li>
+<li><b>Points à revérifier sur la source officielle :</b> statut SecNumCloud de Scaleway et de Bleu sur la liste de l'ANSSI ; texte exact du règlement 2026/1744 sur EUR-Lex ; version finale des lignes directrices européennes sur la pseudonymisation ; désignation officielle de l'organisme français d'accès aux données de santé pour l'EHDS.</li>
+<li><b>Chiffres fragiles :</b> les 67 % contre 33 % de l'étude MIT NANDA, et les coûts réévalués du contrat NHS et Palantir.</li>
+<li><b>Contexte américain mouvant.</b> La section 702 de la loi FISA a expiré en juin 2026, mais les autorisations de surveillance déjà accordées courent jusqu'en mars 2027. Le Cloud Act reste en vigueur. Un recours contre l'accord de transfert UE et États-Unis est pendant devant la Cour de justice.</li>
+<li><b>Question ouverte.</b> Aucune doctrine officielle ne dit encore si une API de modèle d'IA qui reçoit des données de santé relève elle-même de la certification HDS. Par prudence, l'étude la traite comme telle.</li>
+</ul>
+</section>
+<section id="sources" class="sources">
+<h2><span class="n">12</span>Sources principales</h2>
+<h3>Architectures de données</h3>
+<ul>
+<li>Armbrust et al., <a href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf">Lakehouse</a>, CIDR 2021</li>
+<li>Databricks, <a href="https://docs.databricks.com/aws/en/lakehouse/medallion">Architecture medallion</a></li>
+<li>Google Open Source, <a href="https://opensource.googleblog.com/2025/08/whats-new-in-iceberg-v3.html">Nouveautés d'Apache Iceberg v3</a>, août 2025</li>
+<li>Apache Polaris, <a href="https://polaris.apache.org/blog/2026/02/19/apache-polaris-graduates-to-top-level-project/">Projet de premier rang</a>, 19 février 2026</li>
+<li>LF AI &amp; Data, <a href="https://lfaidata.foundation/projects/unity-catalog/">Unity Catalog</a></li>
+<li>LF AI &amp; Data, <a href="https://lfaidata.foundation/blog/2023/09/20/lf-ai-data-foundation-announces-graduation-of-openlineage-project/">OpenLineage</a></li>
+<li>dbt Labs, <a href="https://www.getdbt.com/blog/the-four-principles-of-data-mesh">Les quatre principes du data mesh</a></li>
+<li>Gartner, <a href="https://www.gartner.com/en/data-analytics/topics/data-fabric">Data fabric</a></li>
+<li>Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">Données non prêtes pour l'IA</a>, 26 février 2025</li>
+<li>dbt Labs, <a href="https://www.getdbt.com/blog/the-osi-spec-updates">Spécification Open Semantic Interchange</a></li>
+<li>OHDSI, <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP CDM v5.4</a></li>
+<li>HL7, <a href="https://build.fhir.org/versions.html">Versions de FHIR</a></li>
+<li>Health Data Hub, <a href="https://www.health-data-hub.fr/actualites/comite-strategique-des-donnees-de-sante-publication-des-livrables-du-groupe-de-travail">Socle commun des entrepôts hospitaliers</a></li>
+<li>AP-HP, <a href="https://eds.aphp.fr/a-propos-eds/">L'entrepôt de données de santé</a></li>
+<li>NHS England, <a href="https://digital.nhs.uk/services/secure-data-environment-service">Secure Data Environment</a></li>
+<li>UWE, <a href="https://uwe-repository.worktribe.com/output/880713/the-five-safes-a-framework-for-planning-designing-and-evaluating-data-access-solutions">Le cadre « Five Safes »</a></li>
+<li>PMC, <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8514765/">Réseaux fédérés pour l'analyse de données de santé</a></li>
+<li>TEHDAS, <a href="https://tehdas.eu/results/tehdas2-publishes-new-specifications-for-secure-processing-environments-under-the-ehds/">Spécifications des environnements sécurisés de l'EHDS</a></li>
+</ul>
+<h3>IA, agents et sécurité</h3>
+<ul>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, décembre 2024</li>
+<li>Anthropic, <a href="https://www.anthropic.com/news/model-context-protocol">Model Context Protocol</a>, novembre 2024</li>
+<li>MCP, <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">MCP rejoint l'Agentic AI Foundation</a>, 9 décembre 2025</li>
+<li>MCP, <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">Spécification du 28 juillet 2026</a></li>
+<li>AAIF, <a href="https://aaif.io/blog/a2a-joins-aaif">A2A rejoint l'AAIF</a>, août 2026</li>
+<li>Lewis et al., <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf">Retrieval-Augmented Generation</a>, NeurIPS 2020</li>
+<li>OWASP, <a href="https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html">Sécurité du RAG</a></li>
+<li><a href="https://spider2-sql.github.io/">Spider 2.0</a>, test du texte vers SQL sur bases réalistes</li>
+<li>OWASP, <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf">Top 10 LLM 2025</a></li>
+<li>OWASP, <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">Top 10 des applications agentiques 2026</a></li>
+<li>Simon Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a>, juin 2025</li>
+<li>Simon Willison, <a href="https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/">Fuite via le serveur MCP de Supabase</a>, juillet 2025</li>
+<li>Beurer-Kellner et al., <a href="https://arxiv.org/abs/2506.08837">Patrons de conception contre l'injection de consignes</a>, 2025</li>
+<li>ANSSI, <a href="https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf">Recommandations de sécurité pour un système d'IA générative</a>, avril 2024</li>
+<li>CERT-FR, <a href="https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-016/">CERTFR-2026-ACT-016</a>, avril 2026</li>
+<li>NIST, <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">AI 600-1, profil IA générative</a></li>
+<li>NIST, <a href="https://www.nist.gov/news-events/news/2025/03/nist-finalizes-guidelines-evaluating-differential-privacy-guarantees-de">SP 800-226, confidentialité différentielle</a>, mars 2025</li>
+<li>OpenTelemetry, <a href="https://opentelemetry.io/blog/2026/genai-observability/">Observabilité de l'IA générative</a>, 2026</li>
+<li>MELLODDY, <a href="https://pubs.acs.org/doi/10.1021/acs.jcim.3c00799">Apprentissage fédéré entre laboratoires</a></li>
+<li>FeTS, <a href="https://www.nature.com/articles/s41467-022-33407-5">Apprentissage fédéré sur 71 sites</a>, Nature Communications 2022</li>
+<li>Stadler et al., <a href="https://www.usenix.org/system/files/sec22-stadler.pdf">Limites des données synthétiques</a>, USENIX 2022</li>
+<li>NVIDIA, <a href="https://developer.nvidia.com/blog/announcing-confidential-computing-general-access-on-nvidia-h100-tensor-core-gpus/">Calcul confidentiel sur H100</a></li>
+<li><a href="https://arxiv.org/html/2409.03992v2">Mesure du surcoût du calcul confidentiel sur H100</a>, 2024</li>
+</ul>
+<h3>Droit et régulation</h3>
+<ul>
+<li>EDPB, <a href="https://edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf">Lignes directrices 05/2021 sur les transferts</a></li>
+<li>EDPB, <a href="https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-012025-pseudonymisation_en">Lignes directrices 01/2025 sur la pseudonymisation</a></li>
+<li>EDPB, <a href="https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf">Avis 28/2024 sur les modèles d'IA</a></li>
+<li>Clifford Chance, <a href="https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2025/09/pseudonymized-data-after-edps-v-srb.html">Arrêt EDPS contre SRB</a>, septembre 2025</li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/listes-des-traitements-pour-lesquels-une-aipd-est-requise-ou-non">Traitements soumis à analyse d'impact</a></li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd">Statut d'un modèle d'IA au regard du RGPD</a></li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/determiner-la-qualification-juridique-des-fournisseurs-de-systemes-dia">Qualification juridique des fournisseurs d'IA</a></li>
+<li>CNIL et CIANum, <a href="https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note">Note exploratoire sur l'IA agentique</a>, 20 juillet 2026</li>
+<li>CNIL, <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044239566">Référentiel entrepôts de données de santé</a>, délibération 2021-118</li>
+<li>ANS, <a href="https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel">Référentiel de certification HDS</a>, 2024</li>
+<li>Légifrance, <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053717250">Décret n° 2026-209 du 24 mars 2026</a></li>
+<li>Vigier Avocats, <a href="https://www.vigier-avocats.com/hebergement-des-donnees-de-sante-le-decret-du-24-mars-2026-renforce-la-souverainete-la-territorialite-et-la-transparence/">Analyse du décret HDS 2026</a></li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/recherche-en-sante-la-cnil-met-jour-et-elargit-le-champ-des-methodologies-de-reference-001-et-003">Refonte des méthodologies de référence MR-001 et MR-003</a>, 2026</li>
+<li>Bercy DAJ, <a href="https://www.economie.gouv.fr/daj/publication-du-decret-dapplication-de-larticle-31-de-la-loi-sren-relatif-la-protection-des-donnees-dune-sensibilite-particuliere-de-letat">Décret d'application de l'article 31 de la loi SREN</a>, avril 2026</li>
+<li>ANSSI, <a href="https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf">Référentiel SecNumCloud 3.2</a></li>
+<li>Sénat, <a href="https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html">Audition de Microsoft France</a>, juin 2025</li>
+<li>CURIA, <a href="https://curia.europa.eu/site/upload/docs/application/pdf/2025-09/cp250106en.pdf">Arrêt Latombe sur l'accord de transfert UE et États-Unis</a>, 3 septembre 2025</li>
+<li>Brennan Center, <a href="https://www.brennancenter.org/our-work/research-reports/section-702-foreign-intelligence-surveillance-act-fisa-2026-resource-page">Section 702 de FISA en 2026</a></li>
+<li>JO UE, <a href="https://www.sanidad.gob.es/areas/saludDigital/espacioEuropeoDS/docs/OJ_L_202500327_EN_TXT.pdf">Règlement (UE) 2025/327 sur l'EHDS</a></li>
+<li>StreamLex, <a href="https://streamlex.eu/articles/ehds-en-art-73/">EHDS, article 73</a></li>
+<li>EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng">Règlement (UE) 2026/1744, Digital Omnibus sur l'IA</a></li>
+<li>White &amp; Case, <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">Entrée en vigueur de l'Omnibus IA</a></li>
+<li>Commission européenne, <a href="https://health.ec.europa.eu/latest-updates/mdcg-2025-6-faq-interplay-between-medical-devices-regulation-vitro-diagnostic-medical-devices-2025-06-19_en">MDCG 2025-6, dispositifs médicaux et AI Act</a></li>
+<li>AI Act Service Desk, <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26">Article 26, obligations du déployeur</a></li>
+<li>Next, <a href="https://next.ink/brief-article/alleluia-la-transposition-de-nis2-est-enfin-a-lordre-du-jour-de-lassemblee-nationale/">Transposition de NIS2 à l'Assemblée</a></li>
+<li>Deloitte Legal, <a href="https://www.deloittelegal.de/dl/en/services/legal/perspectives/cloud-switching-eu-data-act.html">Changement de cloud et Data Act</a></li>
+</ul>
+<h3>Hébergement, marché et organisation</h3>
+<ul>
+<li>S3NS, <a href="https://www.s3ns.io/en/news/premi3ns-secnumcloud-qualification">Qualification SecNumCloud de PREMI3NS</a>, décembre 2025</li>
+<li>OVHcloud, <a href="https://corporate.ovhcloud.com/en/newsroom/news/secnumcloud-qualification-bare-metal-pod/">Qualification SecNumCloud du Bare Metal Pod</a>, mars 2025</li>
+<li>Le Monde Informatique, <a href="https://www.lemondeinformatique.fr/actualites/lire-outscale-et-mistral-ai-lancent-du-llm-as-a-service-en-mode-secnumcloud-94163.html">Outscale et Mistral AI en SecNumCloud</a></li>
+<li>Scaleway, <a href="https://www.scaleway.com/en/news/scaleway-begins-the-secnumcloud-qualification-process/">Entrée en qualification SecNumCloud</a></li>
+<li>Bleu, <a href="https://www.bleucloud.fr/bleu-valide-le-j1-de-son-processus-de-qualification-secnumcloud3-2/">Jalon J1 de la qualification</a></li>
+<li>Health Data Hub, <a href="https://www.health-data-hub.fr/actualites/la-plateforme-des-donnees-de-sante-engage-sa-migration-vers-un-cloud-souverain-avec">Migration vers un cloud souverain</a>, avril 2026</li>
+<li>OpenAI, <a href="https://openai.com/index/introducing-gpt-oss/">gpt-oss</a>, août 2025</li>
+<li>Hugging Face, <a href="https://huggingface.co/meta-llama/Llama-3.2-11B-Vision">Licence de Llama 3.2 Vision</a></li>
+<li>Mistral AI, <a href="https://mistral.ai/news/le-chat-enterprise/">Le Chat Enterprise auto-hébergé</a></li>
+<li>OpenAI, <a href="https://openai.com/index/introducing-data-residency-in-europe/">Résidence des données en Europe</a></li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">Conservation des données de l'API</a></li>
+<li>MIT NANDA, <a href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf">The GenAI Divide</a>, 2025, et sa <a href="https://www.futuriom.com/articles/news/why-we-dont-believe-mit-nandas-werid-ai-study/2025/08">critique par Futuriom</a></li>
+<li>Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">40 % des projets agentiques annulés d'ici 2027</a>, juin 2025</li>
+<li>McKinsey, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">The state of AI in 2025</a></li>
+<li>a16z, <a href="https://a16z.com/ai-enterprise-2025/">Comment 100 DSI achètent et construisent l'IA</a>, 2025</li>
+<li>Hansard, <a href="https://hansard.parliament.uk/commons/2026-04-16/debates/2FDCA71C-D0C1-4738-BEE8-A4BDA311DB99/NHSFederatedDataPlatform">Débat sur la plateforme fédérée du NHS</a>, 16 avril 2026</li>
+<li>Mayo Clinic Platform, <a href="https://www.mayoclinicplatform.org/2023/09/14/exploring-a-federated-approach-to-data-management/">Approche fédérée</a></li>
+<li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai-agent">Responsabilité partagée pour les agents</a></li>
+<li>IAPP, <a href="https://iapp.org/news/a/eu-model-contractual-clauses-for-ai-procurement-a-practical-guide">Clauses types européennes pour l'achat d'IA</a></li>
+</ul>
+</section>
+</main>
+</div>
